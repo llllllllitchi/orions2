@@ -1288,11 +1288,16 @@
 
     async removeDebuffs(c) {
       if (c.id === 'evil-sorcerer') { this.log(c.name + ' 免疫魔法净化。', 'info', c.owner, 'creature'); return; }
+      // Negative effects only. Positive shields (petrified / airshield /
+      // stoneskin / invincible / blessed ...) and the Elementalist two-way
+      // magic link are deliberately left alone.
       c.poison = 0;
       c.stun = 0;
+      c.silenced = false;
       c.flags.web = false;
       c.flags.rust = false;
       c.flags.weakness = false;
+      c.flags.aged = false;
       await this.emit({ type: 'cleanse', player: c.owner, slot: c.slot, creature: c });
     }
 

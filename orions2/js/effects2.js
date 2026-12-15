@@ -941,7 +941,9 @@
     castTarget: 'none',
     castCost: { element: 'earth', amount: 0 },
     cast: async (g, c) => {
-      for (const e of guardianFirst(g.enemyCreatures(c.owner))) await dmg(g, e, 1, { kind: 'ability', element: 'earth', source: c, area: true });
+      // Entangle Roots is a CAST ability, not a spell. Ethereal only takes
+      // damage from spells, so this must not be flagged as area damage.
+      for (const e of guardianFirst(g.enemyCreatures(c.owner))) await dmg(g, e, 1, { kind: 'ability', element: 'earth', source: c });
       await dmgPlayer(g, g.player(g.enemy(c.owner)), 1, { kind: 'ability', element: 'earth', source: c });
       await dmg(g, c, 2, { kind: 'ability', element: 'earth' });
     }
